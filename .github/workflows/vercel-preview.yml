@@ -59,9 +59,26 @@ jobs:
             exit 1
           fi
           vc="$RUNNER_TEMP/gvg-cli/bin/vercel"
-          "$vc" api "/v9/projects/$VERCEL_PROJECT_ID" --scope "$VERCEL_SCOPE" |
-            jq -e '(.ssoProtection.enabled != false)
-              and (.ssoProtection.deploymentType == "all" or .ssoProtection.deploymentType == "all_except_custom_domains")' >/dev/null
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          project = os.environ["VERCEL_PROJECT_ID"]
+          team = "team_HYeSrcd5RVPuoJfBVzQ2pwJr"
+          request = urllib.request.Request(
+              f"https://api.vercel.com/v9/projects/{project}?teamId={team}",
+              headers={"Authorization": "Bearer " + os.environ["VERCEL_TOKEN"]},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  data = json.load(response)
+                  print(f"Vercel project access: HTTP {response.status}")
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Vercel project access failed: HTTP {error.code}") from None
+          except (ValueError, urllib.error.URLError):
+              raise SystemExit("Vercel project access could not be verified") from None
+          protection = data.get("ssoProtection") or {}
+          if data.get("id") != project or data.get("accountId") != team or protection.get("enabled") is False or protection.get("deploymentType") not in ("all", "all_except_custom_domains"):
+              raise SystemExit("Preview protection or project identity could not be verified")
+          PY
           cd "$RUNNER_TEMP/gvg-source"
           "$vc" deploy --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_SCOPE" \
             --environment preview --yes --json > "$RUNNER_TEMP/gvg-preview.json"
