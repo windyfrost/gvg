@@ -1,0 +1,72 @@
+name: Protected GVG preview
+
+on:
+  push:
+    branches: [vercel-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gvg-vercel-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'windyfrost/gvg' && github.ref == 'refs/heads/vercel-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VERCEL_SCOPE: gvg7
+      VERCEL_PROJECT_ID: prj_K5bjAZufHnxs64LyK4p8Swn2q0D2
+      VERCEL_TELEMETRY_DISABLED: '1'
+
+    steps:
+      - name: Export exact Git commit
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = windyfrost/gvg
+          [[ "$GITHUB_SHA" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          work=$(mktemp -d "$RUNNER_TEMP/gvg-checkout.XXXXXX")
+          trap 'rm -rf "$work"' EXIT
+          credential=$(printf 'x-access-token:%s' "$GH_READ_TOKEN" | base64 -w0)
+          echo "::add-mask::$credential"
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential" \
+            git clone --quiet --no-checkout --single-branch --branch vercel-preview \
+              https://github.com/windyfrost/gvg.git "$work/repo"
+          unset credential GH_READ_TOKEN
+          git -C "$work/repo" cat-file -e "$GITHUB_SHA^{commit}"
+          git -C "$work/repo" merge-base --is-ancestor "$GITHUB_SHA" refs/heads/vercel-preview
+          mkdir "$RUNNER_TEMP/gvg-source"
+          git -C "$work/repo" archive "$GITHUB_SHA" -- . ':!.github' | tar -x -C "$RUNNER_TEMP/gvg-source"
+          test -f "$RUNNER_TEMP/gvg-source/package.json"
+
+      - name: Install pinned Vercel CLI
+        run: npm install --global --prefix "$RUNNER_TEMP/gvg-cli" --no-audit --no-fund vercel@68.2.0
+
+      - name: Deploy a protected preview only
+        shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::Add the VERCEL_TOKEN Actions secret before deploying."
+            exit 1
+          fi
+          vc="$RUNNER_TEMP/gvg-cli/bin/vercel"
+          "$vc" api "/v9/projects/$VERCEL_PROJECT_ID" --scope "$VERCEL_SCOPE" |
+            jq -e '(.ssoProtection.enabled != false)
+              and (.ssoProtection.deploymentType == "all" or .ssoProtection.deploymentType == "all_except_custom_domains")' >/dev/null
+          cd "$RUNNER_TEMP/gvg-source"
+          "$vc" deploy --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_SCOPE" \
+            --environment preview --yes --json > "$RUNNER_TEMP/gvg-preview.json"
+          jq -e '.deployment.environment == "preview" and .deployment.readyState == "READY"
+            and (.deployment.productionUrl == null)
+            and (.deployment.deploymentProtection | index("vercel_authentication") != null)' \
+            "$RUNNER_TEMP/gvg-preview.json" >/dev/null
+          echo "Protected preview: $(jq -er '.deployment.url' "$RUNNER_TEMP/gvg-preview.json")" >> "$GITHUB_STEP_SUMMARY"
