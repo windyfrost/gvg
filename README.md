@@ -1,4 +1,4 @@
-# GVG Command Centre
+# GVG Command Centre (Commissioned)
 
 Phase 8A is a local-first, read-only tactical reference for Where Winds Meet (燕云十六声). It includes the interactive Battlefield and five development placeholders: Guild Roster, Combat Knowledge, Strategies, My Briefing, and War Reports.
 
