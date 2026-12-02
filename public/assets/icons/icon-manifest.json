@@ -1,0 +1,11 @@
+{
+  "human_wall_blue": "/workspace/assets/icons/human_wall_blue.png",
+  "human_wall_red": "/workspace/assets/icons/human_wall_red.png",
+  "goose_blue": "/workspace/assets/icons/goose_blue.png",
+  "goose_red": "/workspace/assets/icons/goose_red.png",
+  "tree_blue": "/workspace/assets/icons/tree_blue.png",
+  "tree_red": "/workspace/assets/icons/tree_red.png",
+  "jungle_neutral": "/workspace/assets/icons/jungle_neutral.png",
+  "boss_neutral": "/workspace/assets/icons/boss_neutral.png",
+  "centre": "/workspace/assets/icons/centre.png"
+}

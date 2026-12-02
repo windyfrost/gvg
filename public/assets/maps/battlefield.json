@@ -1,0 +1,259 @@
+{
+  "map_version": "Reference Map v1.0",
+  "image_path": "/workspace/assets/maps/battlefield.png",
+  "coordinate_system": {
+    "type": "normalized_image_coordinates",
+    "range": {
+      "x": [
+        0,
+        1000
+      ],
+      "y": [
+        0,
+        1000
+      ]
+    },
+    "origin": {
+      "x": 0,
+      "y": 0,
+      "location": "top-left"
+    },
+    "x_direction": "right",
+    "y_direction": "down",
+    "units": "image-plane; not in-game world coordinates"
+  },
+  "objectives": [
+    {
+      "id": "BLUE_TOWER_TOP",
+      "objective_type": "human_wall",
+      "faction": "BLUE",
+      "coordinates": {
+        "x": 385,
+        "y": 313
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BLUE_TOWER_MID",
+      "objective_type": "human_wall",
+      "faction": "BLUE",
+      "coordinates": {
+        "x": 385,
+        "y": 480
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BLUE_TOWER_BOT",
+      "objective_type": "human_wall",
+      "faction": "BLUE",
+      "coordinates": {
+        "x": 385,
+        "y": 645
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "RED_TOWER_TOP",
+      "objective_type": "human_wall",
+      "faction": "RED",
+      "coordinates": {
+        "x": 615,
+        "y": 313
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "RED_TOWER_MID",
+      "objective_type": "human_wall",
+      "faction": "RED",
+      "coordinates": {
+        "x": 615,
+        "y": 480
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "RED_TOWER_BOT",
+      "objective_type": "human_wall",
+      "faction": "RED",
+      "coordinates": {
+        "x": 615,
+        "y": 645
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BLUE_TREE",
+      "objective_type": "tree",
+      "faction": "BLUE",
+      "coordinates": {
+        "x": 150,
+        "y": 478
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BLUE_GOOSE",
+      "objective_type": "goose",
+      "faction": "BLUE",
+      "coordinates": {
+        "x": 182,
+        "y": 480
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "RED_GOOSE",
+      "objective_type": "goose",
+      "faction": "RED",
+      "coordinates": {
+        "x": 818,
+        "y": 480
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "RED_TREE",
+      "objective_type": "tree",
+      "faction": "RED",
+      "coordinates": {
+        "x": 850,
+        "y": 478
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_01",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 342,
+        "y": 429
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_02",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 440,
+        "y": 422
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_03",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 545,
+        "y": 363
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_04",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 654,
+        "y": 429
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_05",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 342,
+        "y": 527
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_06",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 440,
+        "y": 596
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_07",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 545,
+        "y": 527
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "JUNGLE_08",
+      "objective_type": "apparent_jungle_camp",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 654,
+        "y": 527
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BOSS_UPPER",
+      "objective_type": "neutral_boss_spawn_location",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 404,
+        "y": 157
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    },
+    {
+      "id": "BOSS_LOWER",
+      "objective_type": "neutral_boss_spawn_location",
+      "faction": "NEUTRAL",
+      "coordinates": {
+        "x": 598,
+        "y": 810
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    }
+  ],
+  "reference_points": [
+    {
+      "id": "CENTRE",
+      "reference_type": "central_crossing",
+      "coordinates": {
+        "x": 500,
+        "y": 480
+      },
+      "source": "Commander-supplied provisional coordinates, described as derived from the MightyLabs objective reference map (https://gvgstratmaker.com/); URL not accessed.",
+      "verification_status": "provisional_unverified"
+    }
+  ]
+}
