@@ -46,44 +46,96 @@ jobs:
           git -C "$work/repo" archive "$GITHUB_SHA" -- . ':!.github' | tar -x -C "$RUNNER_TEMP/gvg-source"
           test -f "$RUNNER_TEMP/gvg-source/package.json"
 
-      - name: Install pinned Vercel CLI
-        run: npm install --global --prefix "$RUNNER_TEMP/gvg-cli" --no-audit --no-fund vercel@68.2.0
-
-      - name: Deploy a protected preview only
+      - name: Upload files and deploy a protected preview
         shell: bash
         env:
           VERCEL_TOKEN: ${{ secrets.TROUBLESHOOT }}
         run: |
-          if [ -z "${VERCEL_TOKEN:-}" ]; then
-            echo "::error::Add the TROUBLESHOOT Actions secret before deploying."
-            exit 1
-          fi
-          vc="$RUNNER_TEMP/gvg-cli/bin/vercel"
           python3 - <<'PY'
-          import json, os, urllib.error, urllib.request
+          import hashlib, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
+
           project = os.environ["VERCEL_PROJECT_ID"]
           team = "team_HYeSrcd5RVPuoJfBVzQ2pwJr"
-          request = urllib.request.Request(
-              f"https://api.vercel.com/v9/projects/{project}?teamId={team}",
-              headers={"Authorization": "Bearer " + os.environ["VERCEL_TOKEN"]},
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=15) as response:
-                  data = json.load(response)
-                  print(f"Vercel project access: HTTP {response.status}")
-          except urllib.error.HTTPError as error:
-              raise SystemExit(f"Vercel project access failed: HTTP {error.code}") from None
-          except (ValueError, urllib.error.URLError):
-              raise SystemExit("Vercel project access could not be verified") from None
-          protection = data.get("ssoProtection") or {}
-          if data.get("id") != project or data.get("accountId") != team or protection.get("enabled") is False or protection.get("deploymentType") not in ("all", "all_except_custom_domains"):
+          token = os.environ.get("VERCEL_TOKEN")
+          if not token:
+              raise SystemExit("Add the TROUBLESHOOT Actions secret first")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          client = urllib.request.build_opener(NoRedirect)
+          def request(method, path, body=None, headers=None, label="Vercel request"):
+              url = "https://api.vercel.com" + path + "?teamId=" + team
+              req = urllib.request.Request(url, data=body, method=method,
+                  headers={"Authorization": "Bearer " + token, **(headers or {})})
+              try:
+                  with client.open(req, timeout=25) as response:
+                      payload = response.read()
+                      return json.loads(payload) if payload else {}
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f"{label} failed: HTTP {error.code}") from None
+              except (ValueError, urllib.error.URLError, TimeoutError):
+                  raise SystemExit(f"{label} did not complete") from None
+
+          info = request("GET", f"/v9/projects/{project}", label="Vercel project access")
+          protection = info.get("ssoProtection") or {}
+          if info.get("id") != project or info.get("accountId") != team or protection.get("enabled") is False or protection.get("deploymentType") not in ("all", "all_except_custom_domains"):
               raise SystemExit("Preview protection or project identity could not be verified")
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "gvg-source"
+          paths = sorted(root.rglob("*"))
+          if any(path.is_symlink() for path in paths):
+              raise SystemExit("Symlinks are not supported in this upload")
+          files = []
+          uploaded = set()
+          for path in paths:
+              if not path.is_file():
+                  continue
+              raw = path.read_bytes()
+              digest = hashlib.sha1(raw).hexdigest()  # Vercel upload checksum, not the Git commit ID
+              if digest not in uploaded:
+                  request("POST", "/v2/files", raw, {"Content-Type": "application/octet-stream",
+                          "x-vercel-digest": digest}, label="Vercel file upload")
+                  uploaded.add(digest)
+              files.append({"file": path.relative_to(root).as_posix(), "sha": digest, "size": len(raw)})
+          print(f"Vercel accepted {len(files)} files.")
+          src = os.environ["GITHUB_SHA"]
+          body = json.dumps({"name": "gvg", "project": project, "files": files,
+                             "meta": {"sourceRevision": src, "sourceBranch": "vercel-preview"}}).encode()
+          dep = request("POST", "/v13/deployments", body, {"Content-Type": "application/json"},
+                        label="Create protected preview")
+          dep_id = dep.get("id", "")
+          if not re.fullmatch(r"dpl_[A-Za-z0-9]+", dep_id) or dep.get("target") is not None:
+              raise SystemExit("Vercel did not confirm a preview deployment")
+          print(f"Preview deployment: {dep_id}")
+          for _ in range(85):
+              dep = request("GET", f"/v13/deployments/{dep_id}", label="Check preview build")
+              status = dep.get("readyState")
+              if dep.get("target") is not None:
+                  raise SystemExit("The deployment target is not Preview")
+              if status == "READY":
+                  break
+              if status in ("ERROR", "CANCELED", "BLOCKED"):
+                  raise SystemExit(f"Vercel preview ended with status {status}")
+              time.sleep(5)
+          else:
+              raise SystemExit("Vercel preview did not finish in time")
+
+          host = dep.get("url", "")
+          if not re.fullmatch(r"[a-z0-9-]+-gvg7\.vercel\.app", host):
+              raise SystemExit("Unexpected preview hostname")
+          url = "https://" + host
+          try:
+              with client.open(url, timeout=15):
+                  raise SystemExit("The preview was accessible without signing in")
+          except urllib.error.HTTPError as error:
+              location = urllib.parse.urlsplit(error.headers.get("Location", ""))
+              if error.code not in (401, 403) and not (
+                      error.code == 302 and location.scheme == "https"
+                      and (location.hostname == "vercel.com" or (location.hostname or "").endswith(".vercel.com"))):
+                  raise SystemExit(f"Could not verify preview authentication: HTTP {error.code}") from None
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(f"Protected preview: {url}\n")
+          print("Protected preview: " + url)
           PY
-          cd "$RUNNER_TEMP/gvg-source"
-          "$vc" deploy --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_SCOPE" \
-            --environment preview --yes --json > "$RUNNER_TEMP/gvg-preview.json"
-          jq -e '.deployment.environment == "preview" and .deployment.readyState == "READY"
-            and (.deployment.productionUrl == null)
-            and (.deployment.deploymentProtection | index("vercel_authentication") != null)' \
-            "$RUNNER_TEMP/gvg-preview.json" >/dev/null
-          echo "Protected preview: $(jq -er '.deployment.url' "$RUNNER_TEMP/gvg-preview.json")" >> "$GITHUB_STEP_SUMMARY"
