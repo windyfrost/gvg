@@ -52,10 +52,10 @@ jobs:
       - name: Deploy a protected preview only
         shell: bash
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.TROUBLESHOOT }}
         run: |
           if [ -z "${VERCEL_TOKEN:-}" ]; then
-            echo "::error::Add the VERCEL_TOKEN Actions secret before deploying."
+            echo "::error::Add the TROUBLESHOOT Actions secret before deploying."
             exit 1
           fi
           vc="$RUNNER_TEMP/gvg-cli/bin/vercel"
