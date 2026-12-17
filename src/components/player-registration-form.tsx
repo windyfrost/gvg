@@ -2,16 +2,64 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { INNER_WAYS, MYSTIC_SKILLS, MYSTIC_STAGES, SKILL_TIERS } from "../lib/player-skill-catalog";
 
 type Result = { kind: "idle" | "sending" | "success" | "error"; message?: string; requestId?: string };
-
-function lines(value: FormDataEntryValue | null) {
-  return String(value ?? "").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
-}
 
 function optional(value: FormDataEntryValue | null) {
   const normalized = String(value ?? "").trim();
   return normalized || null;
+}
+
+type SkillKind = "inner_way" | "mystic_skill";
+
+function selectedSkills(form: FormData, kind: SkillKind, slots: number) {
+  return Array.from({ length: slots }, (_, index) => {
+    const slot = index + 1;
+    const skillName = optional(form.get(`${kind}_${slot}_name`));
+    if (!skillName) return null;
+    return {
+      skill_name: skillName,
+      tier: Number(form.get(`${kind}_${slot}_tier`)),
+      stage: kind === "mystic_skill" ? Number(form.get(`${kind}_${slot}_stage`)) : null,
+    };
+  }).filter(item => item !== null);
+}
+
+function SkillSlots({ kind, slots }: { kind: SkillKind; slots: number }) {
+  const isMystic = kind === "mystic_skill";
+  const catalog = isMystic ? MYSTIC_SKILLS : INNER_WAYS;
+  const label = isMystic ? "Mystic Skill" : "Inner Way";
+
+  return <fieldset className="skill-fieldset wide">
+    <legend>{label}s <small>{slots} loadout slots</small></legend>
+    <div className="skill-list">
+      {Array.from({ length: slots }, (_, index) => {
+        const slot = index + 1;
+        return <div className="skill-row" key={`${kind}-${slot}`}>
+          <label>
+            <span>{label} {slot}</span>
+            <select name={`${kind}_${slot}_name`} defaultValue="">
+              <option value="">Not selected</option>
+              {catalog.map(skill => <option key={skill} value={skill}>{skill}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Tier attained</span>
+            <select name={`${kind}_${slot}_tier`} defaultValue="1">
+              {SKILL_TIERS.map(tier => <option key={tier} value={tier}>Tier {tier}</option>)}
+            </select>
+          </label>
+          {isMystic ? <label>
+            <span>Stage attained</span>
+            <select name={`${kind}_${slot}_stage`} defaultValue="1">
+              {MYSTIC_STAGES.map(stage => <option key={stage} value={stage}>Stage {stage}</option>)}
+            </select>
+          </label> : null}
+        </div>;
+      })}
+    </div>
+  </fieldset>;
 }
 
 export function PlayerRegistrationForm() {
@@ -33,8 +81,8 @@ export function PlayerRegistrationForm() {
       primary_martial_art: form.get("primary_martial_art"),
       secondary_weapon: optional(form.get("secondary_weapon")),
       secondary_martial_art: optional(form.get("secondary_martial_art")),
-      inner_ways: lines(form.get("inner_ways")),
-      mystic_skills: lines(form.get("mystic_skills")),
+      inner_ways: selectedSkills(form, "inner_way", 4),
+      mystic_skills: selectedSkills(form, "mystic_skill", 8),
       gear_set: optional(form.get("gear_set")),
       equipment_score: score === null ? null : Number(score),
       primary_role: form.get("primary_role"),
@@ -92,8 +140,8 @@ export function PlayerRegistrationForm() {
         <label>Secondary martial art<input name="secondary_martial_art" maxLength={100} /></label>
         <label>Gear set<input name="gear_set" maxLength={100} /></label>
         <label>Equipment score<input name="equipment_score" type="number" min="0" max="10000000" inputMode="numeric" /></label>
-        <label className="wide">Inner Ways <small>one per line</small><textarea name="inner_ways" rows={4} maxLength={1200} /></label>
-        <label className="wide">Mystic Skills <small>one per line</small><textarea name="mystic_skills" rows={4} maxLength={1200} /></label>
+        <SkillSlots kind="inner_way" slots={4} />
+        <SkillSlots kind="mystic_skill" slots={8} />
       </div>
     </section>
 

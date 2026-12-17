@@ -117,6 +117,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .form-grid input,.form-grid select,.form-grid textarea {width:100%;border:1px solid #4a5d4d;border-radius:5px;background:#101a14;color:var(--text);padding:.62rem .7rem;font:inherit}
 .form-grid textarea {resize:vertical;min-height:6rem}
 .form-grid input::placeholder {color:#7f8c80}
+.skill-fieldset {margin:0;padding:0;border:0;min-width:0}
+.skill-fieldset>legend {margin-bottom:.5rem;color:#e6dbc1;font-size:.78rem;font-weight:650}
+.skill-fieldset>legend small {margin-left:.35rem;color:var(--muted);font-weight:400}
+.skill-list {display:grid;gap:.55rem}
+.skill-row {display:grid;grid-template-columns:minmax(0,2fr) minmax(8.5rem,.7fr) minmax(8.5rem,.7fr);gap:.55rem;padding:.65rem;border:1px solid var(--soft-line);border-radius:5px;background:#142018}
+.skill-row label {gap:.25rem}
+.skill-row label>span {color:var(--muted);font-size:.69rem;font-weight:600}
 .form-note {margin:.55rem .95rem 0;padding:.6rem .7rem;border-left:2px solid var(--gold);background:#202c22;color:var(--muted);font-size:.75rem}
 .check-grid {display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin:.75rem .95rem 0;padding:.75rem;border:1px solid var(--soft-line);border-radius:5px}
 .check-grid legend {padding:0 .35rem;color:var(--gold);font-size:.7rem;letter-spacing:.08em}
@@ -155,6 +162,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .layer {min-height:3.12rem}
   .form-grid {grid-template-columns:minmax(0,1fr)}
   .form-grid .wide {grid-column:auto}
+  .skill-row {grid-template-columns:minmax(0,1fr)}
 }
 .map-footer {flex-wrap:wrap}
 .map-footer a {color:#f0ce90;text-decoration:underline;text-underline-offset:2px}
