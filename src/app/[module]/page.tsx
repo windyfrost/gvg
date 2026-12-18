@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { modules } from "../../lib/modules";
-const planned = modules.filter(m=>m.slug !== "");
+const planned = modules.filter(m=>m.slug !== "" && m.slug !== "guild-roster");
 export function generateStaticParams() { return planned.map(m=>({module:m.slug})); }
 export const dynamicParams = false;
 type Props = {params: Promise<{module:string}>};
