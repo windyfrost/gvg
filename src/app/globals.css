@@ -135,6 +135,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .form-result.success {color:#a9e2c4}
 .form-result.error {color:#f0ad9e}
 .form-result small {color:var(--muted);font: .68rem ui-monospace,monospace}
+.roster-data-strip b {color:#f1dfb8;font-variant-numeric:tabular-nums}
+.roster-list {display:grid;gap:1rem;padding-bottom:1rem}
+.roster-card {overflow:hidden}
+.roster-card-heading {display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.05rem 1.15rem .9rem;border-bottom:1px solid var(--soft-line);background:linear-gradient(120deg,#1d3024,#17231c 60%)}
+.roster-card-heading h2 {margin:.18rem 0 0;color:#f2e5c6;font:2rem/1.1 Georgia,serif}
+.roster-card-statuses {display:flex;justify-content:flex-end;gap:.45rem;flex-wrap:wrap}
+.attendance-chip {border:1px solid #4a554a;border-radius:4px;padding:.18rem .45rem;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.attendance-chip.attending {border-color:#6e8f72;background:#21372a;color:#bde8cb}
+.attendance-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.attendance-grid>div {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;padding:.68rem 1.15rem;background:#121d16;color:var(--muted)}
+.attendance-grid>div.active {background:#1b3023;color:#e7dfc9;box-shadow:inset 3px 0 #82bc96}
+.attendance-grid span {color:var(--gold);font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.attendance-grid strong {font-size:.78rem;font-weight:600}
+.attendance-grid small {font-size:.68rem;text-transform:uppercase}
+.roster-details-grid {display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.35fr);gap:1.1rem;padding:1.05rem 1.15rem 1.2rem}
+.roster-details-grid h3,.roster-skills h3 {margin:0 0 .6rem;color:#e4d5b4;font:1.04rem Georgia,serif}
+.roster-facts {margin:0}
+.roster-facts>div {display:grid;grid-template-columns:minmax(7rem,.7fr) minmax(0,1.3fr);gap:.75rem;padding:.37rem 0;border-bottom:1px solid var(--soft-line);font-size:.76rem}
+.roster-facts dt {color:var(--muted)}
+.roster-facts dd {margin:0;text-align:right;color:#e8dec8;overflow-wrap:anywhere}
+.availability-row {display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.availability-row span {border:1px solid #404e42;border-radius:999px;padding:.18rem .5rem;color:#8f9a90;font-size:.67rem}
+.availability-row span.available {border-color:#56785f;color:#bce3c7;background:#1a2e21}
+.skill-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.roster-skills {min-width:0}
+.roster-skills ul {list-style:none;margin:0;padding:0;border:1px solid var(--soft-line);border-radius:5px;overflow:hidden}
+.roster-skills li {display:flex;justify-content:space-between;align-items:center;gap:.55rem;padding:.47rem .58rem;background:#142018;font-size:.74rem}
+.roster-skills li+li {border-top:1px solid var(--soft-line)}
+.roster-skills li span {overflow-wrap:anywhere}
+.roster-skills li small {color:#b7c3b4;white-space:nowrap;font: .66rem ui-monospace,monospace}
+.empty-value {margin:0;padding:.7rem;border:1px dashed var(--line);border-radius:5px;color:var(--muted);font-size:.74rem}
+.roster-empty {display:grid;justify-items:center;text-align:center;gap:.35rem;padding:3.2rem 1.2rem}
+.roster-empty>span {display:grid;place-items:center;width:2.7rem;height:2.7rem;border:1px solid #705d3e;border-radius:50%;color:var(--gold);font:1.5rem Georgia,serif}
+.roster-empty h2 {margin:.25rem 0 0;font:1.5rem Georgia,serif}
+.roster-empty p {margin:0;color:var(--muted)}
+.roster-empty.error>span {color:#e8a58f;border-color:#8a5445}
+.privacy-note {margin:.35rem 0 2rem;padding:.65rem .8rem;border-left:2px solid #58705c;background:#142018;color:#9faaa0;font-size:.72rem}
 @media (min-width:1250px) {.map-hint {flex-basis:auto;margin-left:auto}}
 @media (max-width:1050px) {
   .shell {grid-template-columns:176px minmax(0,1fr)}
@@ -163,6 +200,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .form-grid {grid-template-columns:minmax(0,1fr)}
   .form-grid .wide {grid-column:auto}
   .skill-row {grid-template-columns:minmax(0,1fr)}
+  .roster-card-heading {flex-direction:column}
+  .roster-card-statuses {justify-content:flex-start}
+  .attendance-grid,.roster-details-grid,.skill-columns {grid-template-columns:minmax(0,1fr)}
+  .attendance-grid>div {grid-template-columns:auto 1fr;gap:.35rem .6rem}
+  .attendance-grid small {grid-column:2}
 }
 .map-footer {flex-wrap:wrap}
 .map-footer a {color:#f0ce90;text-decoration:underline;text-underline-offset:2px}

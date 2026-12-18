@@ -1,6 +1,8 @@
 # GVG Command Centre (Commissioned)
 
-Phase 8A is a local-first, read-only tactical reference for Where Winds Meet (燕云十六声). It includes the interactive Battlefield and five development placeholders: Guild Roster, Combat Knowledge, Strategies, My Briefing, and War Reports.
+The GVG Command Centre is a tactical reference and guild operations interface for Where Winds Meet (燕云十六声). It includes the interactive Battlefield and a live, read-only Guild Roster backed by the private PostgreSQL API. Combat Knowledge, Strategies, My Briefing, and War Reports remain development placeholders.
+
+The roster is rendered server-side and exposes only operational fields such as character name, build, skills, and weekly attendance. Discord IDs, in-game account IDs, internal database IDs, request IDs, primary role, gear set, and equipment score are excluded.
 
 ## Run locally
 
@@ -27,9 +29,9 @@ npm run start
 
 In another terminal, install Playwright's Chromium once with `npx playwright install chromium` and then run `npm run test:e2e`. If using an existing Chromium, set `CHROMIUM_PATH` to its executable. `BASE_URL` defaults to `http://127.0.0.1:3000`. To exercise live refresh and failure handling, start Next with `GVG_BATTLEFIELD_REFRESH_SECONDS=5` and run the smoke test with `CHECK_POLL=1`. This uses local intercepted responses, not a live upstream.
 
-## Vercel (instructions only; not deployed)
+## Vercel
 
-After operator authorization, import a Git checkout or upload the confirmed project source to Vercel, select the Next.js preset, and leave the project root at the directory containing `package.json`. Use [a supported Node 22.x or 24.x runtime](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) and the default Next.js build command (`npm run build`). This is a Next.js server application, not a static export. Keep production integration variables unset until an authorized, independent read-only map API is available. Restrict deployment access as appropriate; any file in `public/` is otherwise downloadable by site visitors. Do not add guild records, credentials or player exports there.
+The staging branch deploys as a Next.js server application. `GVG_API_URL` and `GVG_API_TOKEN` are server-only Vercel environment variables; never prefix them with `NEXT_PUBLIC_`. The browser receives only the redacted roster rendered by the server. Restrict preview access as appropriate; any file in `public/` remains downloadable to site visitors. Never add credentials or raw player exports there.
 
 The project includes a lockfile and Git ignore rules. If starting from a source archive rather than a checkout, initialize Git locally with `git init`. Do not push a remote or deploy without operator authorization.
 

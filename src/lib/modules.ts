@@ -1,6 +1,6 @@
 export const modules = [
   { slug:"", title:"Battlefield", glyph:"◎", description:"Inspect the battlefield and its tactical objectives." },
-  { slug:"guild-roster", title:"Guild Roster", glyph:"♙", description:"Submit a pending player profile for officer review." },
+  { slug:"guild-roster", title:"Guild Roster", glyph:"♙", description:"Review database-backed combat profiles and weekly attendance." },
   { slug:"combat-knowledge", title:"Combat Knowledge", glyph:"◇", description:"A future reference for objectives, builds, roles and verified combat mechanics." },
   { slug:"strategies", title:"Strategies", glyph:"⚑", description:"A future read-only view of commander-approved strategies. This site does not generate or publish strategies." },
   { slug:"my-briefing", title:"My Briefing", glyph:"✦", description:"A future authenticated view of your assigned role and commander-approved instructions." },
