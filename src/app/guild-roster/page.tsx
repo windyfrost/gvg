@@ -126,7 +126,7 @@ export default async function GuildRosterPage() {
     <header className="page-heading">
       <div>
         <p className="eyebrow">OPERATIONS / GUILD ROSTER</p>
-        <h1>Weekly force roster</h1>
+        <h1>Weekly war roster</h1>
         <p className="text-muted">Combat profiles and confirmed weekend availability from the guild database.</p>
       </div>
       <span className="phase-chip">GMT+8 <span aria-hidden="true">·</span> SAT / SUN</span>
