@@ -139,3 +139,110 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
 .pan-controls {display:flex;gap:.22rem}
 .pan-button {min-width:1.85rem;padding-inline:.3rem}
 @media (max-width:630px) {.inspector {grid-row:1}}
+
+/* Sakura command-centre theme: layout and component structure remain unchanged. */
+:root {
+  color-scheme:dark;
+  --ink:#070407; --shell:#120810; --panel:rgba(21,10,17,.9);
+  --line:#6f3152; --soft-line:#3f1d31; --text:#faedf4; --muted:#c5a5b5;
+  --gold:#ff73ad; --green:#72dfbd;
+}
+body {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 78% -8%,rgba(255,48,132,.3) 0,transparent 43%),
+    radial-gradient(ellipse at 12% 105%,rgba(143,24,82,.34) 0,transparent 48%),
+    linear-gradient(135deg,#050305 0%,#14070f 48%,#2a0a1d 100%);
+  background-attachment:fixed;
+  color:var(--text);
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    linear-gradient(154deg,transparent 0 72%,rgba(255,113,170,.16) 72.15% 72.35%,transparent 72.5%),
+    radial-gradient(ellipse at 92% 7%,rgba(255,225,238,.55) 0 10px,transparent 11px),
+    radial-gradient(ellipse at 89% 10%,rgba(255,96,159,.5) 0 12px,transparent 13px),
+    radial-gradient(ellipse at 95% 12%,rgba(255,175,207,.48) 0 10px,transparent 11px),
+    radial-gradient(ellipse at 84% 5%,rgba(224,54,122,.38) 0 8px,transparent 9px),
+    radial-gradient(ellipse at 7% 88%,rgba(255,225,238,.38) 0 9px,transparent 10px),
+    radial-gradient(ellipse at 11% 91%,rgba(244,78,144,.4) 0 11px,transparent 12px),
+    radial-gradient(ellipse at 5% 94%,rgba(255,169,202,.4) 0 8px,transparent 9px);
+}
+body::after {
+  content:"";
+  position:fixed;
+  top:-14vh;
+  left:0;
+  z-index:3;
+  width:12px;
+  height:8px;
+  border-radius:85% 0 85% 0;
+  background:rgba(255,100,160,.58);
+  box-shadow:
+    8vw 10vh rgba(255,229,239,.72), 18vw 34vh rgba(224,98,149,.38),
+    29vw 16vh rgba(255,242,247,.8), 39vw 48vh rgba(239,142,180,.46),
+    51vw 6vh rgba(215,82,136,.34), 62vw 29vh rgba(255,221,234,.74),
+    72vw 51vh rgba(235,117,164,.42), 83vw 19vh rgba(255,238,244,.8),
+    92vw 42vh rgba(219,91,143,.38), 97vw 4vh rgba(255,218,232,.68);
+  pointer-events:none;
+  animation:sakura-fall 20s linear infinite;
+}
+.shell {position:relative;z-index:1}
+.sidebar {
+  background:linear-gradient(180deg,rgba(8,4,7,.99),rgba(29,8,21,.98));
+  border-color:#54213e;
+  box-shadow:8px 0 30px rgba(0,0,0,.36);
+}
+.brand {border-color:rgba(255,126,177,.2)}
+.brand strong,.sidebar-footer span:first-child {color:#ffe3ee}
+.brand small,.nav-label,.sidebar-footer {color:#edb9cd}
+.seal {background:#351025;color:#ffb9d4;border-color:#9d3a68;box-shadow:0 8px 24px rgba(0,0,0,.34)}
+.sidebar nav a {color:#f5dbe5}
+.sidebar nav a:hover {background:rgba(255,80,148,.1);color:#fff}
+.sidebar nav a[aria-current] {background:rgba(255,73,143,.16);color:#fff6fa;border-color:#a63e6d;box-shadow:inset 3px 0 #ff74ad}
+.nav-glyph {color:#ffc7dc}
+.sidebar-footer {border-color:rgba(255,126,177,.2)}
+.page-heading h1,.panel-heading h2,.placeholder h2 {color:#fff0f6}
+.phase-chip {color:#ffb5d2;border-color:#71304f;background:rgba(39,12,29,.78);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.data-strip {color:var(--muted);background:rgba(20,8,16,.8);border-color:var(--soft-line);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.data-strip span:first-child {color:#ffd2e4}
+.indicator {background:#d85b91;box-shadow:0 0 0 3px rgba(216,91,145,.13)}
+.panel {background:var(--panel);border-color:var(--line);box-shadow:0 18px 45px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
+.status {color:#ff91bb}
+.status.confirmed {color:#78dfbe}
+.status.unverified {color:#c7a8b7}
+.map-tools {border-color:var(--soft-line)}
+.button,.mini-button {border-color:#9b3a66;color:#fff8fb;background:#7c2853}
+.button:hover:not(:disabled),.mini-button:hover {background:#a83c70;border-color:#e36a9e}
+.map-window {background:radial-gradient(ellipse at center,#3b152d,#09050a 84%)}
+.map-error {background:#2a0d20;color:#ffd6e7}
+.marker {color:#ffbad4}
+.marker.confirmed {color:#9be0c8}
+.marker.unverified {color:#f8dce7}
+.marker-ring {fill:#4f263bd9}
+.map-footer {color:var(--muted);border-color:var(--soft-line)}
+.map-footer a {color:#ff91ba}
+.layer-list,.layer+.layer {border-color:var(--soft-line)}
+.layer:hover {background:#2c1022}
+.layer input {accent-color:#c64f83}
+.layer-note,.inspection-content,.directory {color:var(--muted)}
+.layer-note b,.layer strong {color:var(--text)}
+.inspection-title h3 {color:#ffafd0}
+.inspector dl div,.directory li button {border-color:var(--soft-line)}
+.qualification {color:#eda0bf}
+.directory summary {color:#ffc0d8}
+.directory button:hover,.directory button[aria-pressed="true"] {color:#ffdcea;background:#2d1022}
+.placeholder-glyph {color:#ff6da9}
+
+@keyframes sakura-fall {
+  from {transform:translate3d(-2vw,0,0) rotate(0deg)}
+  to {transform:translate3d(7vw,120vh,0) rotate(480deg)}
+}
+@media (prefers-reduced-motion:reduce) {
+  body::after {animation:none;transform:translateY(16vh);opacity:.35}
+}
